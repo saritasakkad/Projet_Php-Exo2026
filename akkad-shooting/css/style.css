@@ -1,0 +1,30 @@
+/* °_° Styles de base et variables globales °_° */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --font-body: "Instrument Sans", sans-serif;
+    --font-display: "Bebas Neue", sans-serif;
+    --accent: #F42902;
+    --bg: #0c0c0d;
+    --lime: #c8fc00;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    background: #f4f4f6;
+    color: #1a1a1f;
+}
+
+body.login {
+    background: #fff;
+}
