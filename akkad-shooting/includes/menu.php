@@ -32,4 +32,42 @@ $actif = fn($url) => $url === $pageMenu && $url !== 'logout.php' ? 'active' : ''
         <?php endforeach; ?>
     </nav>
 </header>
+<!-- °_° Bouton burger et navigation mobile °_° -->
+<button type="button" id="menu-toggle" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+<nav id="menu-overlay" aria-label="Menu mobile">
+    <div class="menu-inner">
+        <div class="menu-label">Navigation</div>
+        <ul class="menu-nav">
+            <?php // °_° Numérote les liens et déplie les opérations de calculatrice °_°
+            $i = 0;
+            foreach ($liens as $url => $nom): $delai = ++$i * 0.07; ?>
+                <li class="menu-item">
+                    <?php if ($url === 'calc'): ?>
+                        <details>
+                            <summary class="menu-link-wrap">
+                                <span class="menu-link <?= isset($calculs[$pageMenu]) ? 'active' : '' ?>" style="--delay: <?= $delai ?>s">Calculatrice</span>
+                                <span class="menu-number"><?= $i ?></span>
+                            </summary>
+                            <div class="menu-sous">
+                                <?php foreach ($calculs as $u => $n): ?><a href="<?= $u ?>" class="<?= $actif($u) ?>"><?= $n ?></a><?php endforeach; ?>
+                            </div>
+                        </details>
+                    <?php else: ?>
+                        <div class="menu-link-wrap">
+                            <a href="<?= $url ?>" class="menu-link <?= $actif($url) ?>" style="--delay: <?= $delai ?>s"><?= $nom ?></a>
+                            <span class="menu-number"><?= $i ?></span>
+                        </div>
+                    <?php endif; ?>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+        <div class="menu-footer">
+            <div class="menu-contact">
+                <p>Akkad Shooting</p>
+                <a href="https://www.instagram.com/akkad_shooting" target="_blank" rel="noopener noreferrer">Suivre sur Instagram</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
 
