@@ -91,3 +91,85 @@ main p {
 .grid-preview div:nth-child(5) {
     grid-column: span 2;
 }
+
+/* °_° Bouton burger et navigation mobile °_° */
+#menu-toggle {
+    position: fixed;
+    top: 1.75rem;
+    right: 1.75rem;
+    z-index: 100;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: #1a1a1f;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+#menu-toggle:hover {
+    background: var(--accent, #ff3b14);
+    transform: scale(1.06);
+}
+
+#menu-toggle span {
+    display: block;
+    width: 1.35rem;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1),
+    opacity 0.3s,
+    width 0.3s;
+}
+
+#menu-toggle.is-open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+#menu-toggle.is-open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+#menu-toggle.is-open span:nth-child(2) {
+    opacity: 0;
+    width: 0;
+}
+
+#menu-overlay{
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    clip-path: circle(0% at calc(100% - 2.625rem) 2.625rem);
+    transition: clip-path 0.75s cubic-bezier(0.76, 0, 0.24, 1) ;
+}
+
+#menu-overlay.is-open {
+    clip-path: circle(170% at calc(100% - 2.625rem) 2.625rem);
+    pointer-events: auto;
+}
+
+.menu-inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 5rem 2rem 3rem;
+    width: 100%;
+    max-width: 1400px;
+}
