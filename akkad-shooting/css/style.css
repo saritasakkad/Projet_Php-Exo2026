@@ -781,3 +781,98 @@ main.akkad {
         animation: none;
     }
 }
+
+/* °_° Ajustements du design et composants communs °_° */
+
+.hero {
+    align-items: start;
+}
+
+.hero img {
+    max-width: 460px;
+}
+
+.akkad h1 em,
+.akkad h2 em {
+    font-style: normal;
+    color: var(--accent);
+}
+
+.akkad h1 b {
+    color: var(--lime);
+}
+
+.collab {
+    align-items: flex-start;
+    margin-left: 5rem;
+}
+
+.akkad .gallery {
+    margin: 0 auto;
+    max-width: 853px;
+}
+
+.gallery::before,
+.gallery::after {
+    content: "";
+    z-index: -1;
+    position: absolute;
+    width: 190px;
+    height: 200px;
+    background-size: 24px 24px;
+}
+
+.gallery::before {
+    top: -45px;
+    left: -95px;
+    background-image: radial-gradient(var(--lime) 2.5px,transparent 3px);
+}
+
+.gallery::after {
+    right: -95px;
+    bottom: -35px;
+    background-image: radial-gradient(var(--accent) 2.5px,transparent 3px);
+}
+
+/* °_° Sous-menu Calculatrice °_° */
+
+.site-nav {
+    align-items: center;
+}
+
+.sous-menu {
+    position: relative;
+}
+
+.sous-menu button {
+    border: 0;
+    font: 600 .9rem var(--font-body);
+    background: none;
+    cursor: pointer;
+}
+
+.sous-menu button.active {
+    border-bottom: 2px solid var(--lime);
+    color: var(--accent);
+}
+
+.sous-menu div {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding: .5rem 1rem;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+
+.sous-menu:hover div,
+.sous-menu:focus-within div {
+    display: grid;
+    gap: .6rem;
+}
+
+.menu-link.active {
+    color: var(--accent);
+}
