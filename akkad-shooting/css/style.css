@@ -876,3 +876,130 @@ main.akkad {
 .menu-link.active {
     color: var(--accent);
 }
+
+* °_° Cartes, formulaires et tableaux °_° */
+
+main.page {
+    min-height: 75vh;
+    text-align: center;
+}
+
+.carte {
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    max-width: 420px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 30px rgba(0,0,0,.08);
+}
+
+.carte.large {
+    max-width: 800px;
+}
+
+.akkad .carte p {
+    margin: 0 auto 1rem;
+}
+
+.carte h2 {
+    margin: 1.5rem 0 .5rem;
+}
+
+.carte form {
+    display: grid;
+    gap: .6rem;
+    margin-top: 1rem;
+}
+
+.carte label {
+    font-weight: 600;
+}
+
+.carte input {
+    width: 100%;
+    padding: .8rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    text-align: center;
+    font: inherit;
+}
+
+.carte input:focus {
+    border-color: var(--accent);
+    outline: 0;
+}
+
+.carte input[readonly] {
+    background: #f7ffd9;
+}
+
+.btn {
+    border: 0;
+    transition: transform .2s,filter .2s;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.signe {
+    width: 2.5rem;
+    margin: .25rem auto;
+}
+
+.avatar {
+    display: block;
+    width: 110px;
+    margin: 1rem auto;
+}
+
+.akkad .erreur {
+    font-weight: 600;
+    color: #b00020;
+}
+
+.compteur {
+    font-weight: 700;
+}
+
+.tableau,
+pre {
+    overflow-x: auto;
+    text-align: left;
+}
+
+table {
+    width: 100%;
+    min-width: 420px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: .7rem;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    color: var(--lime);
+    background: #1c1c1c;
+}
+
+@media (max-width:700px) {
+    .collab {
+        margin-left: 0;
+    }
+
+    .gallery::before,
+    .gallery::after {
+        display: none;
+    }
+}
+
+.site-logo img,
+.hero img {
+    mix-blend-mode: multiply;
+}
