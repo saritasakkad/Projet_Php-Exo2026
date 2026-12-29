@@ -35,3 +35,51 @@ const tick = () => {
 };
 tick();
 setInterval(tick, 30000);
+
+// °_° Crée la visionneuse et prépare les images de la galerie °_°
+const photos = [...document.querySelectorAll(".gallery img")];
+const lightbox = document.createElement("dialog");
+lightbox.className = "lightbox";
+lightbox.innerHTML = `
+    <button class="close" aria-label="Fermer">×</button>
+    <button class="prev" aria-label="Image précédente">‹</button>
+    <img alt="">
+    <button class="next" aria-label="Image suivante">›</button>`;
+document.body.append(lightbox);
+const bigImage = lightbox.querySelector("img");
+let current = 0;
+
+const show = (i) => {
+    current = (i + photos.length) % photos.length;
+    // °_° Relance l'animation à chaque changement d'image °_°
+    bigImage.style.animation = "none";
+    bigImage.src = photos[current].src;
+    bigImage.alt = photos[current].alt;
+    void bigImage.offsetWidth;
+    bigImage.style.animation = "";
+};
+const openPhoto = (i) => {
+    show(i);
+    lightbox.showModal();
+    document.body.style.overflow = "hidden";
+};
+
+photos.forEach((photo, i) => {
+    photo.tabIndex = 0;
+    photo.setAttribute("role", "button");
+    photo.addEventListener("click", () => openPhoto(i));
+    photo.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPhoto(i); }
+    });
+});
+
+// °_° Branche les commandes de navigation et de fermeture de la visionneuse °_°
+lightbox.querySelector(".prev").addEventListener("click", () => show(current - 1));
+lightbox.querySelector(".next").addEventListener("click", () => show(current + 1));
+lightbox.querySelector(".close").addEventListener("click", () => lightbox.close());
+lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
+lightbox.addEventListener("close", () => { document.body.style.overflow = ""; });
+lightbox.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+});
