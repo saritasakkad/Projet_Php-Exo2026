@@ -1003,3 +1003,83 @@ th {
 .hero img {
     mix-blend-mode: multiply;
 }
+
+/* °_° Styles de la page Login °_° */
+
+.login .site-header {
+    background: #fdfdff;
+}
+
+.login main.akkad.page {
+    display: flex;
+    align-items: center;
+    margin-top: 5rem;
+    padding: 4rem 6%;
+    max-width: none;
+    min-height: calc(100vh - 5rem);
+    background: linear-gradient(rgba(235,235,240,.68) , rgba(235,235,240,.68)), url("../images/login-bg.jpg") center / cover no-repeat;
+}
+
+.login .carte {
+    width: 100%;
+    margin: 0;
+    padding: 4rem clamp(1.25rem,6vw,6rem) 5rem;
+    max-width: 700px;
+    border-radius: 24px;
+    background: rgba(190,230,40,.72);
+    box-shadow: none;
+    backdrop-filter: blur(14px);
+}
+
+.login .carte h1 {
+    margin-bottom: 1.5rem;
+}
+
+.login .carte .intro {
+    margin-bottom: 2rem;
+    font-size: 1.25rem;
+    color: #1a1a1f;
+}
+
+.login .carte form {
+    gap: .5rem;
+    text-align: left;
+}
+
+.login .carte label {
+    margin-top: 1rem;
+    font-size: 1.25rem;
+    color: var(--accent);
+}
+
+.login .carte input {
+    padding: 1.1rem 1rem;
+    border-radius: 12px;
+    text-align: left;
+    background: #fff;
+}
+
+.login .carte .btn {
+    margin-top: 1.5rem;
+    padding: .9rem;
+    border-radius: 12px;
+    text-transform: none;
+    font-size: 1.3rem;
+}
+
+@media (max-width:1024px) {
+    .login main.akkad.page {
+        justify-content: center;
+        padding: 2rem 1rem;
+    }
+}
+
+.login main.akkad.page {
+    align-items: flex-start;
+}
+
+@media (max-width:1024px) {
+    .login main.akkad.page {
+        align-items: center;
+    }
+}
