@@ -446,3 +446,231 @@ gap: 1.5rem;
 }
 
 
+
+/* °_° Contenu et identité visuelle Akkad Shooting °_° */
+
+.site-header {
+    height: 5rem;
+    padding: 0 max(1.75rem,calc(50% - 560px));
+    border-bottom: 1px solid #e6e6ea;
+}
+
+.site-logo {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    border-bottom: 4px solid var(--lime);
+    line-height: 0;
+}
+
+.site-logo img {
+    height: 3.25rem;
+}
+
+.site-nav a {
+    text-transform: none;
+    font-size: 0.9rem;
+    letter-spacing: 0;
+}
+
+.site-nav a.active {
+    border-bottom: 2px solid var(--lime);
+    color: var(--accent);
+}
+
+main.akkad {
+    display: block;
+    margin: 0 auto;
+    padding: 7rem 1.5rem 3.5rem;
+    max-width: 1220px;
+    text-align: left;
+}
+
+.akkad h1,
+.akkad h2,
+.akkad h3 {
+    font-family: "Alegreya Sans",sans-serif;
+    line-height: 1.15;
+}
+
+.akkad p {
+    margin-bottom: 1.5rem;
+    max-width: 55ch;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: 2rem;
+}
+
+.hero img {
+    width: 100%;
+    max-width: 420px;
+    justify-self: end;
+}
+
+.akkad h1 {
+    margin-bottom: 1rem;
+    font-size: clamp(2.5rem,5vw,4rem);
+}
+
+.akkad h1 span {
+    padding: 0 0.1em;
+    -webkit-text-stroke: 0;
+    color: inherit;
+    background: var(--lime);
+}
+
+.btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--accent);
+}
+
+.btn-lime {
+    padding: 0.9rem 1rem;
+    text-transform: none;
+    color: #1a1a1f;
+    background: var(--lime);
+}
+
+.collab {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 2.5rem 0 3.5rem;
+    max-width: 650px;
+}
+
+.badge {
+    padding: 0.8rem 0.35rem;
+    border-radius: 2rem;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: var(--lime);
+    transform: rotate(180deg);
+    writing-mode: vertical-rl;
+}
+
+.akkad .collab h2 {
+    font-size: clamp(1.4rem,3vw,2rem);
+}
+
+.collab em,
+.about h3 {
+    font-style: normal;
+    color: var(--accent);
+}
+
+.showcase {
+    display: grid;
+    grid-template-columns: 739fr 340fr;
+    align-items: center;
+    gap: 3rem;
+}
+
+.gallery {
+    position: relative;
+    aspect-ratio: 739 / 321;
+}
+
+.gallery img {
+    position: absolute;
+    top: calc(var(--y) / 321 * 100%);
+    left: calc(var(--x) / 739 * 100%);
+    width: calc(var(--w) / 739 * 100%);
+    height: calc(var(--h) / 321 * 100%);
+    object-fit: cover;
+}
+
+.about h2 {
+    margin-bottom: 0.75rem;
+}
+
+.about h3 {
+    margin-bottom: 1rem;
+}
+
+.site-footer {
+    padding: 2rem max(1.5rem,calc(50% - 640px));
+    color: #ddd;
+    background: #1c1c1c;
+}
+
+.footer-top,
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    justify-content: space-between;
+}
+
+.footer-top {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #555;
+}
+
+.footer-top nav {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.site-footer a {
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.site-footer a.active,
+#clock {
+    color: var(--lime);
+}
+
+.footer-bottom {
+    padding-top: 1.25rem;
+    font-size: 0.85rem;
+}
+
+@media (max-width:1024px) {
+    main.akkad {
+        padding-top: 7rem;
+    }
+
+    .showcase {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width:700px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero img {
+        justify-self: center;
+    }
+
+    .gallery {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+        aspect-ratio: auto;
+    }
+
+    .gallery img {
+        position: static;
+        width: 100%;
+        height: 220px;
+    }
+}
