@@ -674,3 +674,110 @@ main.akkad {
         height: 220px;
     }
 }
+
+/* °_° Interactions et lightbox de la galerie °_° */
+
+.gallery img {
+    border-radius: 2px;
+    transition: transform .35s ease,filter .35s ease,box-shadow .35s ease;
+    cursor: zoom-in;
+}
+
+@media (hover:hover) {
+    .gallery:hover img {
+        filter: brightness(.6) saturate(.7);
+    }
+
+    .gallery img:hover {
+        z-index: 2;
+        box-shadow: 0 12px 30px rgba(0,0,0,.35);
+        transform: scale(1.07);
+        filter: brightness(1.08);
+    }
+}
+
+.gallery img:focus-visible {
+    z-index: 2;
+    outline: 3px solid var(--accent);
+}
+
+.lightbox {
+    width: 100vw;
+    height: 100dvh;
+    margin: auto;
+    padding: 0;
+    max-height: none;
+    max-width: none;
+    border: 0;
+    background: transparent;
+}
+
+.lightbox::backdrop {
+    background: rgba(10,10,12,.92);
+}
+
+.lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox img {
+    height: 82dvh;
+    max-width: 90vw;
+    animation: zoom-in .35s cubic-bezier(.2,.8,.2,1);
+    object-fit: contain;
+}
+
+.lightbox button {
+    position: absolute;
+    width: 3rem;
+    height: 3rem;
+    border: 0;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    color: #1a1a1f;
+    background: #fff;
+    cursor: pointer;
+}
+
+.lightbox button:hover {
+    background: var(--lime);
+}
+
+.lightbox .close {
+    top: 1rem;
+    right: 1rem;
+}
+
+.lightbox .prev {
+    bottom: 1rem;
+    left: 1rem;
+}
+
+.lightbox .next {
+    right: 1rem;
+    bottom: 1rem;
+}
+
+@keyframes zoom-in {
+    from {
+        opacity: 0;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .gallery img {
+        transition: none;
+    }
+
+    .lightbox img {
+        animation: none;
+    }
+}
