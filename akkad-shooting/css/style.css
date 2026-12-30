@@ -1341,3 +1341,194 @@ th {
 .site-header {
     background: #fdfdff;
 }
+
+/* °_° Styles de la page Debug °_° */
+
+.debug {
+    margin: 0 auto;
+    max-width: 1072px;
+    text-align: left;
+}
+
+.debug .titre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    justify-content: space-between;
+}
+
+.akkad .debug h1 {
+    font-family: "Syne",sans-serif;
+    font-size: 2rem;
+    color: var(--accent);
+}
+
+.debug > .titre span {
+    padding: .25rem 1rem;
+    border-radius: 2rem;
+    text-transform: uppercase;
+    font: 700 .85rem monospace;
+    background: var(--lime);
+}
+
+.resume {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 1.5rem;
+    margin: 1.5rem 0 2rem;
+}
+
+.resume .boite {
+    padding: 1.5rem;
+}
+
+.akkad .resume h2 {
+    font-size: .85rem;
+    font-weight: 500;
+    color: #666;
+}
+
+.akkad .resume p {
+    margin: .25rem 0 0;
+    font: 700 1.5rem "Syne",sans-serif;
+    color: #1a1a1f;
+    overflow-wrap: anywhere;
+}
+
+.akkad .resume .boite:first-child p {
+    display: inline-block;
+    padding: 0 .5rem;
+    border-radius: 10px;
+    background: #eaf8b4;
+}
+
+.akkad .resume .boite:nth-child(3) p {
+    font-size: 2rem;
+    color: var(--accent);
+}
+
+.akkad .resume .boite:nth-child(4) p {
+    font-size: 2rem;
+}
+
+.console {
+    padding: 2rem;
+    border-radius: 20px;
+    color: #eee;
+    background: #1c1c1c;
+}
+
+.console .titre {
+    padding-bottom: .75rem;
+    border-bottom: 1px solid #333;
+    font: .8rem monospace;
+}
+
+.akkad .console h2 {
+    font-family: "Syne",sans-serif;
+    font-size: 1.35rem;
+    color: var(--lime);
+}
+
+.console pre {
+    margin-top: 2rem;
+    font-size: .85rem;
+    line-height: 1.6;
+}
+
+@media (max-width:700px) {
+    .console {
+        padding: 1.25rem;
+    }
+}
+
+/* °_° Sous-onglets du menu burger °_° */
+
+.menu-inner {
+    margin: 0 auto;
+}
+
+.menu-item summary {
+    list-style: none;
+}
+
+.menu-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.menu-sous {
+    display: grid;
+    gap: .75rem;
+    padding: .5rem 0 1rem 1rem;
+}
+
+.menu-sous a {
+    text-decoration: none;
+    font-size: 1.25rem;
+    color: #f0f0f4;
+}
+
+.menu-sous a.active,
+.menu-sous a:hover {
+    color: var(--accent);
+}
+
+/* °_° Historique adapté aux petits écrans °_° */
+
+@media (max-width:700px) {
+    .historique .tableau {
+        border: 0;
+        overflow: visible;
+    }
+
+    .historique table,
+    .historique tbody,
+    .historique tr,
+    .historique td {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .historique thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .historique tr {
+        margin-bottom: 1rem;
+        border: 1px solid #e4e4e8;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .historique td {
+        display: flex;
+        gap: 1rem;
+        justify-content: space-between;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    .historique td[data-label]::before {
+        content: attr(data-label);
+        text-align: left;
+        font-weight: 600;
+        white-space: nowrap;
+        color: #666;
+    }
+
+    .historique td:first-child {
+        font-weight: 700;
+        color: #fff;
+        background: #bb1d00;
+    }
+
+    .historique td:first-child::before {
+        color: #fff;
+    }
+}
